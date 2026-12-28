@@ -5,32 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wellness — Relax Resort Inn</title>
 <meta name="description" content="Pronađite svoj trenutak za mir u prirodi, uz reku.">
+<meta name="theme-color" content="#0d1d11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Relax Resort Inn">
+<meta property="og:title" content="Wellness — Relax Resort Inn">
+<meta property="og:description" content="Pronađite svoj trenutak za mir u prirodi, uz reku.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" as="font" type="font/woff" href="assets/fonts/Manrope-400.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="assets/fonts/Manrope-700.woff" crossorigin>
+<link rel="preload" as="image" href="assets/Relax_Resort_Wellness_Hero.webp" imagesrcset="assets/Relax_Resort_Wellness_Hero-960.webp 960w, assets/Relax_Resort_Wellness_Hero.webp 1672w" imagesizes="(max-width: 900px) 960px, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <main class="rr rr-detail rr-wellness-detail" id="relax-home" data-page="wellness">
-  <section class="rr-hero rr-detail-hero" aria-labelledby="rr-headline">
-    <div class="rr-photo"></div><div class="rr-shade"></div>
+  <a class="rr-skip" href="#rr-main-content">Preskočite na sadržaj</a>
     <header class="rr-header">
       <a class="rr-brand" href="index.html" aria-label="Relax Resort Inn početna">
         <span class="rr-brand-symbol" aria-hidden="true"></span>
         <span class="rr-brand-name">RELAX<br>RESORT<small>INN</small></span>
       </a>
       <button class="rr-menu-btn" type="button" aria-label="Otvori meni" aria-controls="rr-navigation" aria-expanded="false">
-        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 8h22M3 14h22M3 20h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="rr-menu-icon" aria-hidden="true"><span></span><span></span></span>
       </button>
       <nav class="rr-nav" id="rr-navigation" aria-label="Glavna navigacija">
+        <a class="rr-nav-home" href="index.html">Početna</a>
         <a href="boravak.html">Boravak</a>
         <a href="wellness.html" aria-current="page">Wellness</a>
-        <a href="index.html#rr-camper">Camper park</a>
-        <button class="rr-pill rr-scroll" type="button">Rezervišite <span class="rr-arrow" aria-hidden="true">→</span></button>
+        <a href="camper-park.html">Camper park</a>
+        <a href="kontakt.html">Kontakt</a>
+        <a class="rr-pill rr-scroll" href="#rr-booking">Rezervišite <span class="rr-arrow" aria-hidden="true">→</span></a>
       </nav>
     </header>
+  <section id="rr-main-content" tabindex="-1" class="rr-hero rr-detail-hero" aria-labelledby="rr-headline">
+    <div class="rr-photo rr-media" aria-hidden="true"><img src="assets/Relax_Resort_Wellness_Hero.webp" srcset="assets/Relax_Resort_Wellness_Hero-960.webp 960w, assets/Relax_Resort_Wellness_Hero.webp 1672w" sizes="(max-width: 900px) 960px, 100vw" alt="" loading="eager" fetchpriority="high" decoding="async"></div><div class="rr-shade"></div>
     <div class="rr-detail-hero-copy">
       <span class="rr-section-label">Wellness</span>
       <h1 id="rr-headline">Vreme samo<br>za vas.</h1>
       <p class="rr-sub">U miru prirode, pronađite trenutak za sebe.</p>
-      <button class="rr-pill rr-reserve rr-cta" type="button" data-interest="Wellness">Planirajte odmor <span class="rr-arrow" aria-hidden="true">→</span></button>
+      <a class="rr-pill rr-reserve rr-cta" data-interest="Wellness" href="#rr-booking">Planirajte odmor <span class="rr-arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
   <section class="rr-book-wrap" id="rr-booking" aria-label="Rezervišite boravak">
@@ -53,9 +65,10 @@
         </select>
       </label>
       <div class="rr-book-action">
-        <button class="rr-pill" type="submit">Rezervišite <span class="rr-arrow" aria-hidden="true">→</span></button>
+        <button class="rr-pill" type="submit" disabled>Rezervišite <span class="rr-arrow" aria-hidden="true">→</span></button>
       </div>
     </form>
+    <noscript><p class="rr-book-note">Za izbor termina potrebno je uključiti JavaScript.</p></noscript>
   </section>
   <div class="rr-next">
     <section class="rr-well-intro rr-wrap" aria-labelledby="rr-well-intro-title">
@@ -65,16 +78,16 @@
       </div>
     </section>
     <section class="rr-well-editorial rr-wrap" aria-labelledby="rr-well-editorial-title">
-      <div class="rr-well-water" role="img" aria-label="Mirna površina reke u toploj svetlosti"></div>
+      <div class="rr-well-water rr-media" role="img" aria-label="Mirna površina reke u toploj svetlosti"><img src="assets/Relax_Resort_Wellness_Reka.webp" srcset="assets/Relax_Resort_Wellness_Reka-960.webp 960w, assets/Relax_Resort_Wellness_Reka.webp 1536w" sizes="(max-width: 900px) 88vw, 58vw" alt="" loading="lazy" decoding="async"></div>
       <div class="rr-well-editorial-right">
         <span class="rr-section-label">Povratak sebi</span>
         <h2 id="rr-well-editorial-title">Usporite.<br>Udahnite.</h2>
         <p>Uživajte u jednostavnim stvarima — toplim tonovima, nežnom svetlu i ritmu koji određujete samo vi.</p>
-        <div class="rr-well-detail-photo" role="img" aria-label="Detalj toplih tekstura, drveta i svetlih peškira"></div>
+        <div class="rr-well-detail-photo rr-media" role="img" aria-label="Detalj toplih tekstura, drveta i svetlih peškira"><img src="assets/Relax_Resort_Wellness_Detalj.webp" srcset="assets/Relax_Resort_Wellness_Detalj-960.webp 960w, assets/Relax_Resort_Wellness_Detalj.webp 1254w" sizes="(max-width: 520px) 80vw, (max-width: 900px) 46vw, 34vw" alt="" loading="lazy" decoding="async"></div>
       </div>
     </section>
     <section class="rr-well-moment" aria-labelledby="rr-well-moment-title">
-      <div class="rr-well-moment-photo" role="img" aria-label="Trenutak odmora na terasi sa pogledom na reku"></div>
+      <div class="rr-well-moment-photo rr-media" role="img" aria-label="Trenutak odmora na terasi sa pogledom na reku"><img src="assets/Relax_Resort_Wellness_Trenutak.webp" srcset="assets/Relax_Resort_Wellness_Trenutak-960.webp 960w, assets/Relax_Resort_Wellness_Trenutak.webp 1672w" sizes="(max-width: 900px) 960px, 100vw" alt="" loading="lazy" decoding="async"></div>
       <div class="rr-well-moment-shade" aria-hidden="true"></div>
       <div class="rr-well-moment-copy">
         <h2 id="rr-well-moment-title">Neka trenutak<br>traje.</h2>
@@ -85,7 +98,7 @@
       <div class="rr-well-final-copy">
         <h2 id="rr-well-final-title">Pronađite<br>svoj mir.</h2>
         <p>Odvojite vreme za predah koji vam prija.</p>
-        <button type="button" class="rr-pill rr-reserve" data-interest="Wellness">Planirajte dolazak <span class="rr-arrow" aria-hidden="true">→</span></button>
+        <a class="rr-pill rr-reserve" data-interest="Wellness" href="#rr-booking">Planirajte dolazak <span class="rr-arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="rr-well-brand-mark" aria-hidden="true"></div>
     </section>
@@ -96,7 +109,7 @@
           <span class="rr-brand-name">RELAX<br>RESORT<small>INN</small></span>
         </a>
         <nav class="rr-footer-nav" aria-label="Navigacija u podnožju">
-          <a href="boravak.html">Boravak</a><a href="wellness.html">Wellness</a><a href="index.html#rr-camper">Camper park</a><a href="#rr-booking">Rezervišite</a>
+          <a href="boravak.html">Boravak</a><a href="wellness.html" aria-current="page">Wellness</a><a href="camper-park.html">Camper park</a><a href="kontakt.html">Kontakt</a><a href="#rr-booking">Rezervišite</a>
         </nav>
       </div>
       <div class="rr-footer-bottom">
@@ -105,13 +118,15 @@
       </div>
     </footer>
   </div>
-  <dialog class="rr-modal">
-    <h2>Vaš odabrani boravak</h2>
+  <dialog class="rr-modal" aria-labelledby="rr-modal-heading">
+    <h2 id="rr-modal-heading">Vaš odabrani boravak</h2>
     <div class="rr-modal-summary"></div>
     <p>Izabrali ste termin i broj gostiju. Rezervacija još nije poslata — potrebno je povezati sistem rezervacija.</p>
+    <a class="rr-modal-contact" href="kontakt.html">Kontaktirajte nas</a>
     <button type="button" class="rr-pill rr-close">U redu</button>
   </dialog>
 </main>
+<script src="assets/config.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
