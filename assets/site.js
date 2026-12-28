@@ -4,6 +4,7 @@
   if (!root || root.dataset.ready) return;
   root.dataset.ready = "true";
   root.classList.add("rr-ready");
+  document.documentElement.classList.add("rr-js");
   const find = selector => root.querySelector(selector);
   const config = window.RELAX_CONFIG || {};
   const mobile = window.matchMedia("(max-width: 980px)");
@@ -41,7 +42,17 @@
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 42);
     scrollQueued = false;
   };
+  const syncHeaderClearance = () => {
+    if (!header) return;
+    const clearance = Math.ceil(header.getBoundingClientRect().height) + 14;
+    root.style.setProperty("--rr-header-clearance", clearance + "px");
+  };
   updateHeader();
+  syncHeaderClearance();
+  window.addEventListener("resize", syncHeaderClearance, { passive:true });
+  if (header && "ResizeObserver" in window) {
+    new ResizeObserver(syncHeaderClearance).observe(header);
+  }
   window.addEventListener("scroll", () => {
     if (!scrollQueued) {
       scrollQueued = true;
@@ -50,22 +61,19 @@
   }, { passive: true });
   window.addEventListener("pageshow", () => {
     updateHeader();
+    syncHeaderClearance();
     setMenu(false);
   });
 
   // Editorial entrance animations. The DOM is visible by default, so even
   // if JS, IntersectionObserver or motion is disabled, all content remains usable.
   if (!reduced.matches && "IntersectionObserver" in window) {
+    // Only the image inside a fixed photo frame may animate. Text, the form,
+    // map, navigation, and CTA positions are never changed by scroll reveals.
     const selectors = [
-      ".rr-intro-inner > *", ".rr-stay-intro-inner > *", ".rr-well-intro-inner > *",
-      ".rr-camper-intro-inner > *", ".rr-feature-copy",
-      ".rr-feature-photo", ".rr-wellness-copy", ".rr-stay-moment-copy",
-      ".rr-gallery-head", ".rr-gallery-image", ".rr-well-water",
-      ".rr-well-editorial-right", ".rr-well-moment-copy", ".rr-well-final-copy",
-      ".rr-camper-morning", ".rr-camper-amenity-heading", ".rr-camper-amenity",
-      ".rr-camper-story-head > *", ".rr-camper-detail-photo", ".rr-camper-lifestyle",
-      ".rr-contact-info", ".rr-contact-panel", ".rr-location-head > *",
-      ".rr-map-placeholder", ".rr-closing > div:not(.rr-closing-mark)"
+      ".rr-feature-photo", ".rr-gallery-image", ".rr-well-water",
+      ".rr-well-detail-photo", ".rr-camper-morning",
+      ".rr-camper-detail-photo", ".rr-camper-lifestyle"
     ];
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -81,8 +89,7 @@
         window.setTimeout(clear, 1500); // Fail-safe for navigation / cancelled animation.
       });
     }, { threshold: 0.035, rootMargin: "0px 0px -6% 0px" });
-    root.querySelectorAll(selectors.join(",")).forEach((element, index) => {
-      element.style.setProperty("--rr-delay", (index % 3) * 65 + "ms");
+    root.querySelectorAll(selectors.join(",")).forEach(element => {
       // Do not hide an element that is already above the fold or focus target.
       if (element.getBoundingClientRect().top > window.innerHeight * .88) observer.observe(element);
     });
