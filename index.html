@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relax Resort Inn — Daleko od buke. Blizu sebe.</title>
+<meta name="description" content="Četiri kućice na obali reke, wellness i camper park.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="rr" id="relax-home">
+  <section class="rr-hero" aria-labelledby="rr-headline">
+    <div class="rr-photo"></div>
+    <div class="rr-shade"></div>
+    <header class="rr-header">
+      <a class="rr-brand" href="#relax-home" aria-label="Relax Resort Inn početna">
+        <span class="rr-brand-symbol" aria-hidden="true"></span>
+        <span class="rr-brand-name">RELAX<br>RESORT<small>INN</small></span>
+      </a>
+      <button class="rr-menu-btn" type="button" aria-label="Otvori meni" aria-controls="rr-navigation" aria-expanded="false">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 8h22M3 14h22M3 20h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="rr-nav" id="rr-navigation" aria-label="Glavna navigacija">
+        <a href="boravak.html">Boravak</a>
+        <a href="wellness.html">Wellness</a>
+        <a href="#rr-camper">Camper park</a>
+        <button class="rr-pill rr-scroll" type="button">Rezervišite <span class="rr-arrow" aria-hidden="true">→</span></button>
+      </nav>
+    </header>
+    <div class="rr-glass" aria-hidden="true"></div>
+    <div class="rr-content">
+      <h1 id="rr-headline">Daleko od buke.<br>Blizu sebe.</h1>
+      <p class="rr-sub">Četiri kućice. Jedna reka. Bez žurbe.</p>
+      <a href="#rr-stay" class="rr-pill rr-cta">Otkrijte više <span class="rr-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="rr-book-wrap" id="rr-booking" aria-label="Rezervišite boravak">
+    <form class="rr-book">
+      <label class="rr-field">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="3" y="5" width="34" height="33" rx="3" fill="currentColor"/><path d="M7 12H33" stroke="#102215" stroke-width="5"/><path d="M21 20L16 27H23M21 20V33" stroke="#102215" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><span class="rr-field-label">Dolazak</span><span class="rr-value" id="rr-arrival-display">Izaberite datum</span></span>
+        <input type="date" name="arrival" aria-label="Datum dolaska" required>
+      </label>
+      <label class="rr-field">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="3" y="5" width="34" height="33" rx="3" fill="currentColor"/><path d="M7 12H33" stroke="#102215" stroke-width="5"/><path d="M21 20L16 27H23M21 20V33" stroke="#102215" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><span class="rr-field-label">Odlazak</span><span class="rr-value" id="rr-departure-display">Izaberite datum</span></span>
+        <input type="date" name="departure" aria-label="Datum odlaska" required>
+      </label>
+      <label class="rr-field">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="16" cy="12" r="6" stroke="currentColor" stroke-width="3"/><path d="M4 34V30C4 23 9 21 16 21S28 23 28 30V34M29 8A5 5 0 0 1 29 18M32 23C36 24 37 27 37 32" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <span><span class="rr-field-label">Gosti</span><span class="rr-value" id="rr-guests-display">2 gosta</span></span>
+        <select name="guests" aria-label="Broj gostiju">
+          <option value="1">1 gost</option><option value="2" selected>2 gosta</option><option value="3">3 gosta</option><option value="4">4 gosta</option><option value="5">5 gostiju</option><option value="6">6 gostiju</option>
+        </select>
+      </label>
+      <div class="rr-book-action">
+        <button class="rr-pill" type="submit">Rezervišite <span class="rr-arrow" aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </section>
+
+  <div class="rr-next">
+    <section class="rr-intro rr-wrap" aria-labelledby="rr-intro-heading">
+      <div class="rr-intro-inner">
+        <h2 id="rr-intro-heading">Manje žurbe.<br><span>Više života.</span></h2>
+        <p>Na obali reke, okruženi zelenilom i tišinom, pronađite prostor za ono što vam zaista prija. Daleko od svakodnevne gužve, a sasvim blizu prirode.</p>
+      </div>
+    </section>
+
+    <section class="rr-split rr-wrap" id="rr-stay" aria-labelledby="rr-stay-heading">
+      <div class="rr-feature-photo rr-stay-photo" role="img" aria-label="Topao enterijer drvene kućice sa pogledom na reku"></div>
+      <div class="rr-feature-copy">
+        <span class="rr-section-label">Boravak</span>
+        <h2 id="rr-stay-heading">Vaš mali svet<br>u prirodi.</h2>
+        <p>Četiri kućice na obali reke. Toplina drveta, zelenilo pred prozorom i jutra bez alarma. Mesto na kom se ponovo susrećete sa jednostavnim stvarima.</p>
+        <a class="rr-pill" href="boravak.html">Otkrijte kućice <span class="rr-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="rr-wellness" id="rr-wellness" aria-labelledby="rr-wellness-heading">
+      <div class="rr-wellness-photo" role="img" aria-label="Wellness zona među drvećem uz reku"></div>
+      <div class="rr-wellness-overlay" aria-hidden="true"></div>
+      <div class="rr-wellness-copy">
+        <span class="rr-section-label">Wellness</span>
+        <h2 id="rr-wellness-heading">Vreme samo<br>za vas.</h2>
+        <p>Usporite, opustite se i prepustite miru prirode. Trenuci posvećeni sebi, bez rasporeda i obaveza.</p>
+        <a class="rr-pill" href="wellness.html">Otkrijte wellness <span class="rr-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="rr-camper rr-wrap" id="rr-camper" aria-labelledby="rr-camper-heading">
+      <div class="rr-feature-copy">
+        <span class="rr-section-label">Camper park</span>
+        <h2 id="rr-camper-heading">Putovanje<br>bez žurbe.</h2>
+        <p>Za one koji najlepše trenutke pronalaze na putu. Zastanite pored reke, probudite se uz prirodu i nastavite onda kada poželite.</p>
+        <button type="button" class="rr-pill rr-reserve" data-interest="Camper park">Planirajte dolazak <span class="rr-arrow" aria-hidden="true">→</span></button>
+      </div>
+      <div class="rr-feature-photo rr-camper-photo" role="img" aria-label="Kamper parkiran uz mirnu reku u šumi"></div>
+    </section>
+
+    <section class="rr-closing" aria-labelledby="rr-closing-heading">
+      <div class="rr-closing-mark" aria-hidden="true"></div>
+      <div>
+        <h2 id="rr-closing-heading">Spremni za<br>malo mira?</h2>
+        <p>Izaberite svoj trenutak za predah.</p>
+        <button type="button" class="rr-pill rr-reserve">Rezervišite <span class="rr-arrow" aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <footer class="rr-footer rr-wrap">
+      <div class="rr-footer-main">
+        <a class="rr-brand" href="#relax-home" aria-label="Relax Resort Inn početna">
+          <span class="rr-brand-symbol" aria-hidden="true"></span>
+          <span class="rr-brand-name">RELAX<br>RESORT<small>INN</small></span>
+        </a>
+        <nav class="rr-footer-nav" aria-label="Navigacija u podnožju">
+          <a href="boravak.html">Boravak</a><a href="wellness.html">Wellness</a><a href="#rr-camper">Camper park</a><a href="#rr-booking">Rezervišite</a>
+        </nav>
+      </div>
+      <div class="rr-footer-bottom">
+        <span>Relax Resort Inn</span>
+        <a href="#relax-home">Nazad na vrh <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="rr-modal">
+    <h2>Vaš odabrani boravak</h2>
+    <div class="rr-modal-summary"></div>
+    <p>Izabrali ste termin i broj gostiju. Rezervacija još nije poslata — potrebno je povezati sistem rezervacija.</p>
+    <button type="button" class="rr-pill rr-close">U redu</button>
+  </dialog>
+</main>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
